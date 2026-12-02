@@ -220,6 +220,17 @@ footer{margin-top:60px; padding:26px 0 46px; border-top:1px solid var(--line);
   .cambio .fl{display:none}
 }
 @media (prefers-reduced-motion:reduce){ .barra{transition:none} }
+
+.noticias{display:grid; gap:14px}
+.noti{background:var(--felt); border:1px solid var(--line); border-radius:12px; padding:16px 18px; overflow-wrap:anywhere}
+.noti.urgente{border-color:var(--acc-line); background:linear-gradient(0deg,var(--acc-tint),var(--acc-tint)),var(--felt)}
+.noti .etq{font-family:var(--mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--gold); margin-bottom:4px}
+.noti h3{font-family:var(--display); font-weight:800; text-transform:uppercase; font-size:22px; line-height:1.1; margin:0 0 6px}
+.noti p{margin:0 0 8px; font-size:15px}
+.noti p:last-child{margin-bottom:0}
+.noti ul{margin:0; padding-left:18px; font-size:15px}
+.noti li{margin:3px 0}
+.noti .muted{color:var(--musgo); font-size:13px}
 </style>
 </head>
 <body>
@@ -325,110 +336,110 @@ const DEMO_PARAMS = [
 const DEMO_TABLA  = [
   {
     "Pos": 1,
-    "Equipo": "Angys Team",
-    "Manager": "Angel Serrano",
+    "Equipo": "Los Tejanos",
+    "Manager": "Eduardo Ortiz",
     "G": 9,
-    "P": 1,
+    "P": 3,
     "E": 0,
-    "PF": 1410.69,
-    "PC": 1162.96
+    "PF": 1683.77,
+    "PC": 1372.8
   },
   {
     "Pos": 2,
-    "Equipo": "Los chargers",
-    "Manager": "Amancio Ferezi",
-    "G": 8,
-    "P": 2,
+    "Equipo": "Angys Team",
+    "Manager": "Angel Serrano",
+    "G": 9,
+    "P": 3,
     "E": 0,
-    "PF": 1382.86,
-    "PC": 1292.45
+    "PF": 1658.53,
+    "PC": 1456.4
   },
   {
     "Pos": 3,
-    "Equipo": "Los Tejanos",
-    "Manager": "Eduardo Ortiz",
-    "G": 7,
+    "Equipo": "Los chargers",
+    "Manager": "Amancio Ferezi",
+    "G": 9,
     "P": 3,
     "E": 0,
-    "PF": 1410.73,
-    "PC": 1121.36
+    "PF": 1621.98,
+    "PC": 1517.85
   },
   {
     "Pos": 4,
-    "Equipo": "Boats n DAK",
+    "Equipo": "Boats n SKAT",
     "Manager": "Alvaro Castillo Fadl",
-    "G": 6,
-    "P": 4,
+    "G": 7,
+    "P": 5,
     "E": 0,
-    "PF": 1246.26,
-    "PC": 1229.97
+    "PF": 1492.82,
+    "PC": 1464.55
   },
   {
     "Pos": 5,
     "Equipo": "Chango",
     "Manager": "Luis Gonzalez",
-    "G": 6,
-    "P": 4,
+    "G": 7,
+    "P": 5,
     "E": 0,
-    "PF": 1236.44,
-    "PC": 1180.87
+    "PF": 1467.64,
+    "PC": 1408.35
   },
   {
     "Pos": 6,
-    "Equipo": "McLoveland",
-    "Manager": "Alejandro Castillo Fadl",
-    "G": 4,
+    "Equipo": "Silvinha FC",
+    "Manager": "Salvador Calleros",
+    "G": 6,
     "P": 6,
     "E": 0,
-    "PF": 1114.05,
-    "PC": 1160.98
+    "PF": 1297.7,
+    "PC": 1335.51
   },
   {
     "Pos": 7,
-    "Equipo": "Silvinha FC",
-    "Manager": "Salvador Calleros",
+    "Equipo": "Seba Hmlsss",
+    "Manager": "Sebastian Casar",
     "G": 4,
-    "P": 6,
+    "P": 8,
     "E": 0,
-    "PF": 1023.3,
-    "PC": 1133.63
+    "PF": 1395.86,
+    "PC": 1601.72
   },
   {
     "Pos": 8,
-    "Equipo": "Seba Hmlsss",
-    "Manager": "Sebastian Casar",
-    "G": 3,
-    "P": 7,
+    "Equipo": "McLoveland",
+    "Manager": "Alejandro Castillo Fadl",
+    "G": 4,
+    "P": 8,
     "E": 0,
-    "PF": 1158.7,
-    "PC": 1330.41
+    "PF": 1331.9,
+    "PC": 1440.2
   },
   {
     "Pos": 9,
     "Equipo": "Potros",
     "Manager": "Santiago Casar",
-    "G": 2,
-    "P": 8,
+    "G": 3,
+    "P": 9,
     "E": 0,
-    "PF": 1153.1,
-    "PC": 1282.86
+    "PF": 1383.34,
+    "PC": 1515.7
   },
   {
     "Pos": 10,
     "Equipo": "It's gonna be Maye",
     "Manager": "Ricardo Noriega",
-    "G": 1,
-    "P": 9,
+    "G": 2,
+    "P": 10,
     "E": 0,
-    "PF": 1054.32,
-    "PC": 1294.96
+    "PF": 1294.74,
+    "PC": 1515.2
   }
 ];
 const DEMO_DRAFT  = [
   { "Pos": 1,  "Equipo": "Los chargers",           "Manager": "Amancio Ferezi" },
   { "Pos": 2,  "Equipo": "Angys Team",              "Manager": "Angel Serrano" },
   { "Pos": 3,  "Equipo": "Potros",                  "Manager": "Santiago Casar" },
-  { "Pos": 4,  "Equipo": "Boats n DAK",                "Manager": "Alvaro Castillo Fadl" },
+  { "Pos": 4,  "Equipo": "Boats n SKAT",                "Manager": "Alvaro Castillo Fadl" },
   { "Pos": 5,  "Equipo": "It's gonna be Maye",       "Manager": "Ricardo Noriega" },
   { "Pos": 6,  "Equipo": "McLoveland",    "Manager": "Alejandro Castillo Fadl" },
   { "Pos": 7,  "Equipo": "Seba Hmlsss",                "Manager": "Sebastian Casar" },
@@ -527,7 +538,7 @@ const DEMO_SEMANA = [
   },
   {
     "Semana": 1,
-    "Local": "Boats n DAK",
+    "Local": "Boats n SKAT",
     "PtsLocal": 119.7,
     "Visita": "Silvinha FC",
     "PtsVisita": 114.46
@@ -543,7 +554,7 @@ const DEMO_SEMANA = [
     "Semana": 2,
     "Local": "McLoveland",
     "PtsLocal": 96.96,
-    "Visita": "Boats n DAK",
+    "Visita": "Boats n SKAT",
     "PtsVisita": 98.86
   },
   {
@@ -590,7 +601,7 @@ const DEMO_SEMANA = [
   },
   {
     "Semana": 3,
-    "Local": "Boats n DAK",
+    "Local": "Boats n SKAT",
     "PtsLocal": 122.74,
     "Visita": "Los chargers",
     "PtsVisita": 150.16
@@ -618,7 +629,7 @@ const DEMO_SEMANA = [
   },
   {
     "Semana": 4,
-    "Local": "Boats n DAK",
+    "Local": "Boats n SKAT",
     "PtsLocal": 137.8,
     "Visita": "Los Tejanos",
     "PtsVisita": 130.24
@@ -662,7 +673,7 @@ const DEMO_SEMANA = [
     "Semana": 5,
     "Local": "It's gonna be Maye",
     "PtsLocal": 96.36,
-    "Visita": "Boats n DAK",
+    "Visita": "Boats n SKAT",
     "PtsVisita": 155.74
   },
   {
@@ -702,7 +713,7 @@ const DEMO_SEMANA = [
   },
   {
     "Semana": 6,
-    "Local": "Boats n DAK",
+    "Local": "Boats n SKAT",
     "PtsLocal": 95.92,
     "Visita": "Seba Hmlsss",
     "PtsVisita": 97.64
@@ -739,7 +750,7 @@ const DEMO_SEMANA = [
     "Semana": 7,
     "Local": "Potros",
     "PtsLocal": 115.9,
-    "Visita": "Boats n DAK",
+    "Visita": "Boats n SKAT",
     "PtsVisita": 119.28
   },
   {
@@ -779,7 +790,7 @@ const DEMO_SEMANA = [
   },
   {
     "Semana": 8,
-    "Local": "Boats n DAK",
+    "Local": "Boats n SKAT",
     "PtsLocal": 131.28,
     "Visita": "Angys Team",
     "PtsVisita": 171.28
@@ -814,7 +825,7 @@ const DEMO_SEMANA = [
   },
   {
     "Semana": 9,
-    "Local": "Boats n DAK",
+    "Local": "Boats n SKAT",
     "PtsLocal": 128.58,
     "Visita": "Chango",
     "PtsVisita": 91.56
@@ -844,7 +855,7 @@ const DEMO_SEMANA = [
     "Semana": 10,
     "Local": "Silvinha FC",
     "PtsLocal": 165.41,
-    "Visita": "Boats n DAK",
+    "Visita": "Boats n SKAT",
     "PtsVisita": 136.36
   },
   {
@@ -856,73 +867,73 @@ const DEMO_SEMANA = [
   },
   {
     "Semana": 11,
-    "Local": "Boats n DAK",
-    "PtsLocal": "",
+    "Local": "Boats n SKAT",
+    "PtsLocal": 139.76,
     "Visita": "McLoveland",
-    "PtsVisita": ""
+    "PtsVisita": 110.26
   },
   {
     "Semana": 11,
     "Local": "Los Tejanos",
-    "PtsLocal": "",
+    "PtsLocal": 118.6,
     "Visita": "Los chargers",
-    "PtsVisita": ""
+    "PtsVisita": 114.8
   },
   {
     "Semana": 11,
     "Local": "Angys Team",
-    "PtsLocal": "",
+    "PtsLocal": 111.2,
     "Visita": "Potros",
-    "PtsVisita": ""
+    "PtsVisita": 139.0
   },
   {
     "Semana": 11,
     "Local": "Chango",
-    "PtsLocal": "",
+    "PtsLocal": 109.56,
     "Visita": "Seba Hmlsss",
-    "PtsVisita": ""
+    "PtsVisita": 136.24
   },
   {
     "Semana": 11,
     "Local": "It's gonna be Maye",
-    "PtsLocal": "",
+    "PtsLocal": 100.96,
     "Visita": "Silvinha FC",
-    "PtsVisita": ""
+    "PtsVisita": 112.65
   },
   {
     "Semana": 12,
     "Local": "McLoveland",
-    "PtsLocal": "",
+    "PtsLocal": 107.59,
     "Visita": "It's gonna be Maye",
-    "PtsVisita": ""
+    "PtsVisita": 139.46
   },
   {
     "Semana": 12,
     "Local": "Angys Team",
-    "PtsLocal": "",
+    "PtsLocal": 136.64,
     "Visita": "Los Tejanos",
-    "PtsVisita": ""
+    "PtsVisita": 154.44
   },
   {
     "Semana": 12,
     "Local": "Los chargers",
-    "PtsLocal": "",
-    "Visita": "Boats n DAK",
-    "PtsVisita": ""
+    "PtsLocal": 124.32,
+    "Visita": "Boats n SKAT",
+    "PtsVisita": 106.8
   },
   {
     "Semana": 12,
     "Local": "Potros",
-    "PtsLocal": "",
+    "PtsLocal": 91.24,
     "Visita": "Chango",
-    "PtsVisita": ""
+    "PtsVisita": 121.64
   },
   {
     "Semana": 12,
     "Local": "Seba Hmlsss",
-    "PtsLocal": "",
+    "PtsLocal": 100.92,
     "Visita": "Silvinha FC",
-    "PtsVisita": ""
+    "PtsVisita": 161.75
   },
   {
     "Semana": 13,
@@ -935,7 +946,7 @@ const DEMO_SEMANA = [
     "Semana": 13,
     "Local": "Los Tejanos",
     "PtsLocal": "",
-    "Visita": "Boats n DAK",
+    "Visita": "Boats n SKAT",
     "PtsVisita": ""
   },
   {
@@ -975,7 +986,7 @@ const DEMO_SEMANA = [
   },
   {
     "Semana": 14,
-    "Local": "Boats n DAK",
+    "Local": "Boats n SKAT",
     "PtsLocal": "",
     "Visita": "It's gonna be Maye",
     "PtsVisita": ""
@@ -1434,6 +1445,7 @@ const DEMO_TNF    = [];
 
 <nav class="nav"><div class="nav-in" role="tablist">
   <button role="tab" data-tab="tabla"    aria-selected="true"  aria-controls="tabla">Posiciones</button>
+  <button role="tab" data-tab="noticias" aria-selected="false" aria-controls="noticias">Noticias</button>
   <button role="tab" data-tab="draft"    aria-selected="false" aria-controls="draft">Draft</button>
   <button role="tab" data-tab="survival" aria-selected="false" aria-controls="survival">Survival</button>
   <button role="tab" data-tab="semana"   aria-selected="false" aria-controls="semana">Semana</button>
@@ -1447,6 +1459,19 @@ const DEMO_TNF    = [];
     <div class="sec-cab"><h2>Posiciones</h2><span class="sub">como viene de ESPN</span></div>
     <p class="sec-nota">Récord, puntos a favor y puntos en contra de la temporada regular.</p>
     <div id="tabla-cont"></div>
+  </section>
+
+  <section id="noticias" role="tabpanel" hidden>
+    <div class="sec-cab"><h2>Noticias</h2><span class="sub">cierre de temporada regular</span></div>
+    <p class="sec-nota">Lo que hay que saber en el cierre de la temporada regular. Datos de posiciones al cierre de la Semana 12; la Semana 13 se carga cuando termine.</p>
+    <div class="noticias">
+      <article class="noti"><div class="etq">Calendario</div><h3>Quedan 2 semanas de temporada regular</h3><p>La temporada regular tiene 14 semanas. La Semana 12 ya terminó; faltan:</p><ul><li><b>Semana 13:</b> del jueves 3 al lunes 7 de diciembre.</li><li><b>Semana 14:</b> del jueves 10 al lunes 14 de diciembre, la última de temporada regular.</li></ul><p class="muted">Fechas según el calendario de la NFL; ESPN ya marca la Semana 13 como la actual.</p></article>
+      <article class="noti urgente"><div class="etq">Fecha límite</div><h3>Trades: hoy miércoles 2 de diciembre, 11:00 AM es el límite</h3><p>Después de esa hora ESPN ya no acepta intercambios entre equipos (sí siguen los waivers y las altas y bajas de jugadores libres).</p><p>Esta liga no tiene revisión de trades: un intercambio aceptado se procesa de inmediato, así que todavía hay tiempo si se cierra antes de la hora límite.</p></article>
+      <article class="noti"><div class="etq">Playoffs</div><h3>Clasifican 6 de 10 equipos</h3><ul><li>Playoffs en las semanas 15, 16 y 17: ronda 1, ronda 2 y la final, una semana cada una.</li><li>Sin ventaja de local y sin resiembra del bracket.</li><li>Con 6 equipos, normalmente los 2 mejores sembrados descansan la ronda 1.</li><li>Los equipos que no clasifican juegan la escalera de consolación.</li></ul></article>
+      <article class="noti"><div class="etq">Carrera por los playoffs</div><h3>Quién entra, quién pelea</h3><p>Con 12 semanas jugadas: Los Tejanos, Angys Team y Los chargers (9-3), Boats n SKAT y Chango (7-5) y Silvinha FC (6-6) ocupan hoy los 6 lugares. Seba Hmlsss y McLoveland (4-8) están a 2 juegos del sexto lugar y ya solo les queda ganar las 2 semanas que faltan, con ayuda.</p><p>Desempate de siembra: récord entre ellos (head-to-head) y después puntos a favor.</p><p class="muted">Los equipos eliminados no podrán hacer movimientos si no son elegibles al 5.º lugar de consolación.</p></article>
+      <article class="noti"><div class="etq">Premios</div><h3>Qué se define al cerrar la temporada regular</h3><ul><li><b>Liga – mejor récord:</b> $4,000.</li><li><b>Puntos – más puntos a favor:</b> $3,500.</li><li>Campeón $10,000 y subcampeón $2,000 salen de los playoffs.</li></ul></article>
+      <article class="noti"><div class="etq">Survival</div><h3>Ya hay campeón: Da Bears</h3><p>Da Bears quedó como único sobreviviente y el premio de $1,000 ya está abonado a su saldo.</p></article>
+    </div>
   </section>
 
   <section id="draft" role="tabpanel" hidden>

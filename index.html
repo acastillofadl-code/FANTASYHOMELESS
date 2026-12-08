@@ -231,6 +231,14 @@ footer{margin-top:60px; padding:26px 0 46px; border-top:1px solid var(--line);
 .noti ul{margin:0; padding-left:18px; font-size:15px}
 .noti li{margin:3px 0}
 .noti .muted{color:var(--musgo); font-size:13px}
+.prob{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:2px 12px; align-items:baseline; padding:8px 0; border-top:1px solid var(--line-soft)}
+.prob:first-of-type{border-top:0}
+.prob .nom{font-weight:700; overflow-wrap:anywhere}
+.prob .pct{font-family:var(--mono); font-size:15px; color:var(--gold); text-align:right}
+.prob .pct.fuera{color:var(--rojo)}
+.prob .bar{grid-column:1 / -1; height:5px; border-radius:99px; background:var(--felt-2); overflow:hidden}
+.prob .bar i{display:block; height:100%; background:var(--gold); border-radius:99px}
+.prob .det{grid-column:1 / -1; color:var(--musgo); font-size:13px; overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -338,108 +346,108 @@ const DEMO_TABLA  = [
     "Pos": 1,
     "Equipo": "Los Tejanos",
     "Manager": "Eduardo Ortiz",
-    "G": 9,
+    "G": 10,
     "P": 3,
     "E": 0,
-    "PF": 1683.77,
-    "PC": 1372.8
+    "PF": 1827.63,
+    "PC": 1448.3
   },
   {
     "Pos": 2,
     "Equipo": "Angys Team",
     "Manager": "Angel Serrano",
-    "G": 9,
+    "G": 10,
     "P": 3,
     "E": 0,
-    "PF": 1658.53,
-    "PC": 1456.4
+    "PF": 1770.57,
+    "PC": 1561.98
   },
   {
     "Pos": 3,
     "Equipo": "Los chargers",
     "Manager": "Amancio Ferezi",
-    "G": 9,
+    "G": 10,
     "P": 3,
     "E": 0,
-    "PF": 1621.98,
-    "PC": 1517.85
+    "PF": 1746.96,
+    "PC": 1611.85
   },
   {
     "Pos": 4,
-    "Equipo": "Boats n SKAT",
-    "Manager": "Alvaro Castillo Fadl",
-    "G": 7,
-    "P": 5,
-    "E": 0,
-    "PF": 1492.82,
-    "PC": 1464.55
-  },
-  {
-    "Pos": 5,
     "Equipo": "Chango",
     "Manager": "Luis Gonzalez",
     "G": 7,
-    "P": 5,
+    "P": 6,
     "E": 0,
-    "PF": 1467.64,
-    "PC": 1408.35
+    "PF": 1573.22,
+    "PC": 1520.39
+  },
+  {
+    "Pos": 5,
+    "Equipo": "Boats n HS",
+    "Manager": "Alvaro Castillo Fadl",
+    "G": 7,
+    "P": 6,
+    "E": 0,
+    "PF": 1568.32,
+    "PC": 1608.41
   },
   {
     "Pos": 6,
     "Equipo": "Silvinha FC",
     "Manager": "Salvador Calleros",
-    "G": 6,
+    "G": 7,
     "P": 6,
     "E": 0,
-    "PF": 1297.7,
-    "PC": 1335.51
+    "PF": 1439.32,
+    "PC": 1446.33
   },
   {
     "Pos": 7,
     "Equipo": "Seba Hmlsss",
     "Manager": "Sebastian Casar",
-    "G": 4,
+    "G": 5,
     "P": 8,
     "E": 0,
-    "PF": 1395.86,
-    "PC": 1601.72
+    "PF": 1512.42,
+    "PC": 1699.34
   },
   {
     "Pos": 8,
     "Equipo": "McLoveland",
     "Manager": "Alejandro Castillo Fadl",
     "G": 4,
-    "P": 8,
+    "P": 9,
     "E": 0,
-    "PF": 1331.9,
-    "PC": 1440.2
+    "PF": 1429.52,
+    "PC": 1556.76
   },
   {
     "Pos": 9,
     "Equipo": "Potros",
     "Manager": "Santiago Casar",
     "G": 3,
-    "P": 9,
+    "P": 10,
     "E": 0,
-    "PF": 1383.34,
-    "PC": 1515.7
+    "PF": 1494.16,
+    "PC": 1657.32
   },
   {
     "Pos": 10,
     "Equipo": "It's gonna be Maye",
     "Manager": "Ricardo Noriega",
     "G": 2,
-    "P": 10,
+    "P": 11,
     "E": 0,
-    "PF": 1294.74,
-    "PC": 1515.2
+    "PF": 1388.74,
+    "PC": 1640.18
   }
 ];
 const DEMO_DRAFT  = [
   { "Pos": 1,  "Equipo": "Los chargers",           "Manager": "Amancio Ferezi" },
   { "Pos": 2,  "Equipo": "Angys Team",              "Manager": "Angel Serrano" },
   { "Pos": 3,  "Equipo": "Potros",                  "Manager": "Santiago Casar" },
-  { "Pos": 4,  "Equipo": "Boats n SKAT",                "Manager": "Alvaro Castillo Fadl" },
+  { "Pos": 4,  "Equipo": "Boats n HS",                "Manager": "Alvaro Castillo Fadl" },
   { "Pos": 5,  "Equipo": "It's gonna be Maye",       "Manager": "Ricardo Noriega" },
   { "Pos": 6,  "Equipo": "McLoveland",    "Manager": "Alejandro Castillo Fadl" },
   { "Pos": 7,  "Equipo": "Seba Hmlsss",                "Manager": "Sebastian Casar" },
@@ -538,7 +546,7 @@ const DEMO_SEMANA = [
   },
   {
     "Semana": 1,
-    "Local": "Boats n SKAT",
+    "Local": "Boats n HS",
     "PtsLocal": 119.7,
     "Visita": "Silvinha FC",
     "PtsVisita": 114.46
@@ -554,7 +562,7 @@ const DEMO_SEMANA = [
     "Semana": 2,
     "Local": "McLoveland",
     "PtsLocal": 96.96,
-    "Visita": "Boats n SKAT",
+    "Visita": "Boats n HS",
     "PtsVisita": 98.86
   },
   {
@@ -601,7 +609,7 @@ const DEMO_SEMANA = [
   },
   {
     "Semana": 3,
-    "Local": "Boats n SKAT",
+    "Local": "Boats n HS",
     "PtsLocal": 122.74,
     "Visita": "Los chargers",
     "PtsVisita": 150.16
@@ -629,7 +637,7 @@ const DEMO_SEMANA = [
   },
   {
     "Semana": 4,
-    "Local": "Boats n SKAT",
+    "Local": "Boats n HS",
     "PtsLocal": 137.8,
     "Visita": "Los Tejanos",
     "PtsVisita": 130.24
@@ -673,7 +681,7 @@ const DEMO_SEMANA = [
     "Semana": 5,
     "Local": "It's gonna be Maye",
     "PtsLocal": 96.36,
-    "Visita": "Boats n SKAT",
+    "Visita": "Boats n HS",
     "PtsVisita": 155.74
   },
   {
@@ -713,7 +721,7 @@ const DEMO_SEMANA = [
   },
   {
     "Semana": 6,
-    "Local": "Boats n SKAT",
+    "Local": "Boats n HS",
     "PtsLocal": 95.92,
     "Visita": "Seba Hmlsss",
     "PtsVisita": 97.64
@@ -750,7 +758,7 @@ const DEMO_SEMANA = [
     "Semana": 7,
     "Local": "Potros",
     "PtsLocal": 115.9,
-    "Visita": "Boats n SKAT",
+    "Visita": "Boats n HS",
     "PtsVisita": 119.28
   },
   {
@@ -790,7 +798,7 @@ const DEMO_SEMANA = [
   },
   {
     "Semana": 8,
-    "Local": "Boats n SKAT",
+    "Local": "Boats n HS",
     "PtsLocal": 131.28,
     "Visita": "Angys Team",
     "PtsVisita": 171.28
@@ -825,7 +833,7 @@ const DEMO_SEMANA = [
   },
   {
     "Semana": 9,
-    "Local": "Boats n SKAT",
+    "Local": "Boats n HS",
     "PtsLocal": 128.58,
     "Visita": "Chango",
     "PtsVisita": 91.56
@@ -855,7 +863,7 @@ const DEMO_SEMANA = [
     "Semana": 10,
     "Local": "Silvinha FC",
     "PtsLocal": 165.41,
-    "Visita": "Boats n SKAT",
+    "Visita": "Boats n HS",
     "PtsVisita": 136.36
   },
   {
@@ -867,7 +875,7 @@ const DEMO_SEMANA = [
   },
   {
     "Semana": 11,
-    "Local": "Boats n SKAT",
+    "Local": "Boats n HS",
     "PtsLocal": 139.76,
     "Visita": "McLoveland",
     "PtsVisita": 110.26
@@ -918,7 +926,7 @@ const DEMO_SEMANA = [
     "Semana": 12,
     "Local": "Los chargers",
     "PtsLocal": 124.32,
-    "Visita": "Boats n SKAT",
+    "Visita": "Boats n HS",
     "PtsVisita": 106.8
   },
   {
@@ -938,37 +946,37 @@ const DEMO_SEMANA = [
   {
     "Semana": 13,
     "Local": "Seba Hmlsss",
-    "PtsLocal": "",
+    "PtsLocal": 116.56,
     "Visita": "McLoveland",
-    "PtsVisita": ""
+    "PtsVisita": 97.62
   },
   {
     "Semana": 13,
     "Local": "Los Tejanos",
-    "PtsLocal": "",
-    "Visita": "Boats n SKAT",
-    "PtsVisita": ""
+    "PtsLocal": 143.86,
+    "Visita": "Boats n HS",
+    "PtsVisita": 75.5
   },
   {
     "Semana": 13,
     "Local": "Chango",
-    "PtsLocal": "",
+    "PtsLocal": 105.58,
     "Visita": "Angys Team",
-    "PtsVisita": ""
+    "PtsVisita": 112.04
   },
   {
     "Semana": 13,
     "Local": "It's gonna be Maye",
-    "PtsLocal": "",
+    "PtsLocal": 94.0,
     "Visita": "Los chargers",
-    "PtsVisita": ""
+    "PtsVisita": 124.98
   },
   {
     "Semana": 13,
     "Local": "Silvinha FC",
-    "PtsLocal": "",
+    "PtsLocal": 141.62,
     "Visita": "Potros",
-    "PtsVisita": ""
+    "PtsVisita": 110.82
   },
   {
     "Semana": 14,
@@ -986,7 +994,7 @@ const DEMO_SEMANA = [
   },
   {
     "Semana": 14,
-    "Local": "Boats n SKAT",
+    "Local": "Boats n HS",
     "PtsLocal": "",
     "Visita": "It's gonna be Maye",
     "PtsVisita": ""
@@ -1463,13 +1471,14 @@ const DEMO_TNF    = [];
 
   <section id="noticias" role="tabpanel" hidden>
     <div class="sec-cab"><h2>Noticias</h2><span class="sub">cierre de temporada regular</span></div>
-    <p class="sec-nota">Lo que hay que saber en el cierre de la temporada regular. Datos de posiciones al cierre de la Semana 12; la Semana 13 se carga cuando termine.</p>
+    <p class="sec-nota">Lo que hay que saber en el cierre de la temporada regular. Datos al cierre de la Semana 13; la Semana 14 se carga cuando termine.</p>
     <div class="noticias">
-      <article class="noti"><div class="etq">Calendario</div><h3>Quedan 2 semanas de temporada regular</h3><p>La temporada regular tiene 14 semanas. La Semana 12 ya terminó; faltan:</p><ul><li><b>Semana 13:</b> del jueves 3 al lunes 7 de diciembre.</li><li><b>Semana 14:</b> del jueves 10 al lunes 14 de diciembre, la última de temporada regular.</li></ul><p class="muted">Fechas según el calendario de la NFL; ESPN ya marca la Semana 13 como la actual.</p></article>
-      <article class="noti urgente"><div class="etq">Fecha límite</div><h3>Trades: hoy miércoles 2 de diciembre, 11:00 AM es el límite</h3><p>Después de esa hora ESPN ya no acepta intercambios entre equipos (sí siguen los waivers y las altas y bajas de jugadores libres).</p><p>Esta liga no tiene revisión de trades: un intercambio aceptado se procesa de inmediato, así que todavía hay tiempo si se cierra antes de la hora límite.</p></article>
+      <article class="noti"><div class="etq">Calendario</div><h3>Queda 1 semana de temporada regular</h3><p>La temporada regular tiene 14 semanas. La Semana 13 ya terminó; falta solo la <b>Semana 14</b>: del jueves 10 al lunes 14 de diciembre, la última de temporada regular.</p><p class="muted">Fechas según el calendario de la NFL. Los playoffs empiezan después, en la Semana 15.</p></article>
+      <article class="noti"><div class="etq">Trades</div><h3>Fecha límite de trades: ya pasó</h3><p>El límite fue el miércoles 2 de diciembre a las 11:00 AM. Desde entonces ESPN no acepta intercambios entre equipos; siguen los waivers y las altas y bajas de jugadores libres.</p><p>Esta liga no tiene revisión de trades.</p></article>
       <article class="noti"><div class="etq">Playoffs</div><h3>Clasifican 6 de 10 equipos</h3><ul><li>Playoffs en las semanas 15, 16 y 17: ronda 1, ronda 2 y la final, una semana cada una.</li><li>Sin ventaja de local y sin resiembra del bracket.</li><li>Con 6 equipos, normalmente los 2 mejores sembrados descansan la ronda 1.</li><li>Los equipos que no clasifican juegan la escalera de consolación.</li></ul></article>
-      <article class="noti"><div class="etq">Carrera por los playoffs</div><h3>Quién entra, quién pelea</h3><p>Con 12 semanas jugadas: Los Tejanos, Angys Team y Los chargers (9-3), Boats n SKAT y Chango (7-5) y Silvinha FC (6-6) ocupan hoy los 6 lugares. Seba Hmlsss y McLoveland (4-8) están a 2 juegos del sexto lugar y ya solo les queda ganar las 2 semanas que faltan, con ayuda.</p><p>Desempate de siembra: récord entre ellos (head-to-head) y después puntos a favor.</p><p class="muted">Los equipos eliminados no podrán hacer movimientos si no son elegibles al 5.º lugar de consolación.</p></article>
-      <article class="noti"><div class="etq">Premios</div><h3>Qué se define al cerrar la temporada regular</h3><ul><li><b>Liga – mejor récord:</b> $4,000.</li><li><b>Puntos – más puntos a favor:</b> $3,500.</li><li>Campeón $10,000 y subcampeón $2,000 salen de los playoffs.</li></ul></article>
+      <article class="noti"><div class="etq">Probabilidades</div><h3>Posibilidades de llegar a playoffs</h3><p>Probabilidad de quedar entre los 6 primeros al cerrar la Semana 14. Es una estimación: simulé la semana que falta 200,000 veces con el nivel de puntos reciente de cada equipo y los desempates de la liga.</p><div class="prob"><span class="nom">1. Los Tejanos</span><span class="pct">Clasificado</span><span class="bar"><i style="width:100.0%"></i></span><span class="det">10-3 · descanso en ronda 1: 90%</span></div><div class="prob"><span class="nom">2. Angys Team</span><span class="pct">Clasificado</span><span class="bar"><i style="width:100.0%"></i></span><span class="det">10-3 · descanso en ronda 1: 67%</span></div><div class="prob"><span class="nom">3. Los chargers</span><span class="pct">Clasificado</span><span class="bar"><i style="width:100.0%"></i></span><span class="det">10-3 · descanso en ronda 1: 42%</span></div><div class="prob"><span class="nom">4. Chango</span><span class="pct">Clasificado</span><span class="bar"><i style="width:100.0%"></i></span><span class="det">7-6 · va a la ronda 1</span></div><div class="prob"><span class="nom">5. Boats n HS</span><span class="pct">Clasificado</span><span class="bar"><i style="width:100.0%"></i></span><span class="det">7-6 · va a la ronda 1</span></div><div class="prob"><span class="nom">6. Silvinha FC</span><span class="pct">Clasificado</span><span class="bar"><i style="width:100.0%"></i></span><span class="det">7-6 · va a la ronda 1</span></div><div class="prob"><span class="nom">7. Seba Hmlsss</span><span class="pct fuera">Eliminado</span><span class="bar"><i style="width:0.0%"></i></span><span class="det">5-8</span></div><div class="prob"><span class="nom">8. McLoveland</span><span class="pct fuera">Eliminado</span><span class="bar"><i style="width:0.0%"></i></span><span class="det">4-9</span></div><div class="prob"><span class="nom">9. Potros</span><span class="pct fuera">Eliminado</span><span class="bar"><i style="width:0.0%"></i></span><span class="det">3-10</span></div><div class="prob"><span class="nom">10. It's gonna be Maye</span><span class="pct fuera">Eliminado</span><span class="bar"><i style="width:0.0%"></i></span><span class="det">2-11</span></div><p class="muted">Los porcentajes de 100% y 0% son matemáticos; los demás son estimaciones, no una garantía.</p></article>
+      <article class="noti"><div class="etq">Semana 14</div><h3>Qué se juega en la última semana</h3><p>Los 6 clasificados ya están definidos; lo que falta es el orden de siembra y quién descansa la ronda 1.</p><ul><li>Los Tejanos vs Chango</li><li>Silvinha FC vs Angys Team</li><li>Seba Hmlsss vs Los chargers</li><li>It's gonna be Maye vs Boats n HS</li><li>McLoveland vs Potros</li></ul><p class="muted">Los tres mejores (Los Tejanos, Angys Team y Los chargers) están 10-3; los dos primeros sembrados descansan la ronda 1.</p></article>
+      <article class="noti"><div class="etq">Premios</div><h3>Qué se define al cerrar la temporada regular</h3><ul><li><b>Liga – mejor récord:</b> $4,000. Hoy empatan Los Tejanos, Angys Team y Los chargers (10-3); se define en la Semana 14.</li><li><b>Puntos – más puntos a favor:</b> $3,500. Lidera Los Tejanos (1,827.63), a 57 puntos de Angys Team.</li><li>Campeón $10,000 y subcampeón $2,000 salen de los playoffs.</li></ul></article>
       <article class="noti"><div class="etq">Survival</div><h3>Ya hay campeón: Da Bears</h3><p>Da Bears quedó como único sobreviviente y el premio de $1,000 ya está abonado a su saldo.</p></article>
     </div>
   </section>
